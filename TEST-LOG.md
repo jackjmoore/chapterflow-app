@@ -4744,3 +4744,98 @@ container, which the 2026-11-06 entry established do not meet the send-anyway co
 own. The eleven before it went on 2026-09-21, 2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13,
 2026-10-20, 2026-10-27, 2026-11-03, 2026-11-10, 2026-11-17 and 2026-11-24, and none has been
 answered. The thirteenth falls due on 2026-12-08.
+
+## 2026-12-02 — cloud shift, skipped
+
+This firing took no row, the seventy-seventh running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md`'s "Which shifts can run where" lists as local, so the cloud section's selection rule
+sent the firing to the earliest cloud-capable row not yet done, and there is none: `TEST-WORKBOOK.md`
+still marks all six — 2A, 2B, 3A, 4A, 6B and 7A's review half, done 2026-09-11 through 2026-09-16 —
+as done, and its table is unchanged, confirmed by an empty `git diff --stat da85a6b HEAD --
+TEST-WORKBOOK.md`. The checkout was read only apart from this entry, `TEST-STATE.md`, one findings
+file and the commit: no install, no build, no suite run. `src/` and `tests/` are also unchanged since
+`da85a6b` of 2026-09-16, confirmed by an empty `git diff --stat da85a6b HEAD -- src tests` run after
+`git fetch --unshallow origin main`; after unshallowing the history is 112 commits from the root,
+with `da85a6b` 78 back and `3e416c5` 97 back.
+
+The container image moved, which closes a number that has been open for three days. The pack read
+before unshallowing is `pack-acd193b1…` at 20,632,188 bytes dated 2026-12-02 02:08:31, differing in
+name, byte count and date from the recorded `pack-2f686ef4…` at 20,592,486 bytes dated 2026-11-24
+02:08:57, so under `FINDINGS/2026-11-25-pack-predates-firing.md` the image moved with no further
+check needed. This is the sixth image. The fifth served eight firings, 2026-11-24 through
+2026-12-01, so the fifth interval between moves is exactly eight days rather than the "at least
+eight" the 2026-12-01 entry had to leave it at, and the six move dates — 2026-11-08, 2026-11-13,
+2026-11-18, 2026-11-19, 2026-11-24 and 2026-12-02 — give intervals of five, five, one, five and
+eight. Eight is the first interval longer than five and the longest run any image has served, so the
+2026-11-29 reading that the five-day repetition in the first four intervals is gone is now settled by
+a closed number rather than by a count still running, and predicting the next move stays ruled out.
+All six build times fall between 02:08:22 and 02:09:07, which is a regularity about the minute of day
+and not about the day. The fifth byte delta is 39,702 bytes over the eight commits `deedd80`,
+`afc4df7`, `9ef99c7`, `b562a0d`, `49e9ce0`, `353d212`, `c549e61` and `198d8fe`, which is 4,963 per
+commit, the highest of the five and above the 4,461 of the first interval; the 2026-11-24 entry read
+that figure as falling at every reading, so the series neither falls nor holds, and reading a byte
+delta as a per-commit cost stays ruled out.
+
+The second reading is that every image move so far has arrived with a gap of 0, and that this follows
+from a mechanism already recorded rather than being a new rule. The six dates a new pack signature
+was read are the six dates the arrival was attached at the tip with a gap of 0, and the nineteen
+other readings since 2026-11-08 all found the pack unchanged and the image behind. The top-up
+mechanism of `FINDINGS/2026-11-14-provisioning-top-up.md` accounts for it: an image built at about
+02:08 carries every commit pushed before it, the routine's own push falls at about 02:13, so an image
+built on a date holds that date's tip and provisioning has nothing to top up, while the same image
+serving a later date is behind by the commits pushed since. So a firing has a second indicator for an
+image move, independent of the pack signature, and the two have agreed twenty-five times out of
+twenty-five; its precondition is that the routine's daily push is the only push to `main` and falls
+after the build minute, which has held on all twenty-five dates, and the pack signature stays the
+primary reading because it does not depend on that precondition. The detail of both readings is in
+`FINDINGS/2026-12-02-sixth-image-interval-eight.md`.
+
+The arrival shape was the attached one: `git rev-parse --abbrev-ref HEAD` read `main`, `git show-ref`
+put `main` and `origin/main` both at the remote tip `198d8fe`, `git status --short` was clean,
+`.git/objects` held zero loose objects counted before the gap was read, `.git/logs/HEAD` held two
+lines, and `git rev-list --count main..origin/main` read 0 after the fetch. The sequence
+`git fetch origin main`, `git checkout main`, `git merge --ff-only origin/main` was a no-op rather
+than a rescue, for the first time since 2026-11-24 and after seven detached arrivals running. Zero
+loose objects is what the closed form `objects = 4n + 2k` gives at `n = 0`; it is an accounting, not
+a prediction, and a gap of 0 can give no other number, so this thirteenth count consistent with the
+rule adds nothing to it. The two `.git/logs/HEAD` lines are stamped 1796177311 and 1796177312 for
+02:08:31 and 02:08:32, the image build's own depth-50 clone and its branch creation, so this firing's
+provisioning wrote nothing inside `.git` at all; the previous firing's only provisioning write was
+stamped 1796090941, 86,370 seconds earlier, but a top-up write and a build write are not the same
+kind of event, so the spacing series of 86,400, 86,435 and 86,407 seconds gains no fourth value here.
+Nothing the 2026-12-01 firing wrote inside `.git` survived into this one, which now holds on every
+date from 2026-11-08 to 2026-12-02. The unshallow again wrote a pack of its own, `pack-2d9dd833…` at
+798,926 bytes dated 2026-12-02 02:09:26, which is why the image's pack is read before unshallowing
+and not after.
+
+One thing in `TEST-STATE.md` needed correcting. Its 2026-12-01 rewrite lists the image-behind
+arrivals as "2026-11-08 through 2026-11-12 at `57dcd3f`" and counts four gap-0 readings in
+twenty-four, but the 2026-11-08 entry above records that date's own arrival as "a clean tree on
+branch `main` at `57dcd3f`, the remote tip, with `origin/main` at the same commit, so no fetch,
+checkout or fast-forward was needed before committing", which is the attached shape on all three
+criteria that entry recorded. 2026-11-08 therefore belongs with the gap-0 readings, and the four
+dates after it found `main` stale at `57dcd3f` because the 2026-11-08 firing's own commit had moved
+the tip past it. The four-in-twenty-four tally is not wrong on its own terms, the 2026-11-18 entry
+calling that date "the second time ever" and so beginning the shape tally on 2026-11-13 when the
+vocabulary was first written down; counted from 2026-11-08, where the pack lineage is counted from,
+the figures are six attached and nineteen behind in twenty-five readings. Today's rewrite states both
+with their starting dates. No earlier entry is edited.
+
+`FINDINGS/` now holds thirty-one files, the thirty-first being this firing's. Node is v22.23.5,
+`xvfb-run` is at `/usr/bin/xvfb-run`, and `node_modules/`, `out/` and `test-results/` are all absent.
+
+The repository-channel check of 2026-10-12 was repeated: zero issues, open or closed, and zero pull
+requests, open, closed or merged. That is the fifty-second date it has been made, and no answer to
+anything under "What's waiting on Jack" has arrived through the repository on any of them. Nothing has
+reached this repository from outside the routine in seventy-seven days, the last shift to run a suite
+was 7A on 2026-09-16, and shift 1B has now been deferred eighty-three times — six firings taking a
+substitute cloud row and seventy-seven skipping. The timing gap is untouched and held for the
+eighty-first shift running: `structure` 0.3 seconds against 10.1, `compilestore` 0.4 against 17.0,
+and `bookrender` 4.0 against 420.3.
+
+No notification was sent. The thirteenth falls due on 2026-12-08 under the weekly condition the
+2026-09-23 entry set, and this date is not it; both things this firing learned are readings of its
+own container, which the 2026-11-06 entry established do not meet the send-anyway condition on their
+own, and the repository-channel check found nothing arriving from outside. The twelve sent so far
+went on 2026-09-21, 2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27,
+2026-11-03, 2026-11-10, 2026-11-17, 2026-11-24 and 2026-12-01, and none has been answered.
