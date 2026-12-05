@@ -5010,3 +5010,77 @@ own container, which the 2026-11-06 entry established does not meet the send-any
 own, and the repository-channel check found nothing arriving from outside. The twelve sent so far
 went on 2026-09-21, 2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27,
 2026-11-03, 2026-11-10, 2026-11-17, 2026-11-24 and 2026-12-01, and none has been answered.
+
+## 2026-12-05 — cloud shift, skipped
+
+This file named shift 1B, which `TEST-SHIFT.md` lists under "Which shifts can run where" as local,
+so the cloud section's shift-selection rule applies and the earliest cloud-capable workbook row not
+yet marked done had to be taken instead. There is none: `TEST-WORKBOOK.md` still marks 2A, 2B, 3A,
+4A, 6B and 7A's review half as done, dated 2026-09-11 through 2026-09-16, and its table is unchanged,
+confirmed by an empty `git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md`. This is the eightieth
+firing to skip, after the seventy-nine of 2026-09-17 through 2026-12-04. The checkout was otherwise
+read only: no install, no build, no suite run.
+
+The container image moved. The pack read before unshallowing is
+`pack-c960150d879a597e6f102e2e756715e7e5b93de8` at 20,650,247 bytes dated 2026-12-05 02:07:46,
+against the seventh image's `pack-c07eb1e739dfff67e1eceb35d6fb19faee497a35` at 20,642,562 bytes dated
+2026-12-04 02:07:44. Name, byte count and date all differ, so this is the eighth image, and the
+seventh interval closes at one day: the seventh image was taken on 2026-12-04 and held on no date at
+all. The seven closed intervals are now five, five, one, five, eight, two and one days, so one is a
+second occurrence rather than a fourth distinct value, and two consecutive short intervals are not a
+trend. Recorded with the arrival readings in `FINDINGS/2026-12-05-eighth-image-interval-one.md`.
+
+The arrival was the attached, image-current shape, the eighth such reading in twenty-eight counted
+from 2026-11-08 and the seventh in twenty-three counted from 2026-11-13. `git rev-parse --abbrev-ref
+HEAD` read `main`, `git show-ref` put `main` and `origin/main` together at `83e570a`,
+`git status --short` was clean, `.git/objects` held zero loose objects counted before any fetch, and
+`.git/logs/HEAD` held two lines. `git rev-list --count main..origin/main` printed 0, run between the
+fetch and the merge as on 2026-12-04, and `git merge --ff-only origin/main` answered "Already up to
+date", so the rescue sequence was a no-op as on the six earlier gap-0 dates. The gap of 0 agrees with
+the moved signature, which the two indicators have now done on all twenty-eight readings.
+
+The loose-object count of 0 is what `objects = 4n + 2k` gives at `n = 0`, and six-per-commit gives
+the same as the special case `k = n = 0`. It is the sixteenth count consistent with the rule and a
+ninth agreement between the two rules, both vacuous: a gap of 0 can only give zero, so it separates
+them no better than the eight agreements before it, and only a gap holding commits of at least two
+shapes can, per `FINDINGS/2026-11-28-gap-four-third-count.md`.
+
+The pack byte delta over the one commit since the seventh image is 7,685 bytes. That is a seventh
+reading in the series 4,461, 3,134, 3,402, 2,590, 4,963 and 5,187 bytes a commit, and the highest of
+the seven by about half again on the sixth. It differs from the sixth in being a single commit of one
+shape — `83e570a` adds `FINDINGS/2026-12-04-seventh-image-interval-two.md` alongside `TEST-LOG.md`
+and `TEST-STATE.md`, read with `git diff-tree -r --name-status` — rather than an average over unlike
+commits, and reading the delta as a per-commit cost stays ruled out either way.
+
+This firing adds no fourth value to the provisioning spacing series of 86,400, 86,435 and 86,407
+seconds. Both lines in `.git/logs/HEAD` and the lines in the two ref logs are stamped 1796436466, the
+pack's own second, so on the reasoning in `FINDINGS/2026-11-25-pack-predates-firing.md` they are the
+image build's clone rather than this firing's provisioning write, and at a gap of 0 provisioning tops
+nothing up and writes nothing inside `.git`. The 86,402 seconds between this image's build and the
+seventh image's build at 1796350064 is a build-to-build span, not a provisioning pair, and one
+reading supports no rule about either; it is written down only so a later firing does not mistake it
+for one. Nothing either earlier firing wrote inside `.git` survived into this one, which now holds on
+every date from 2026-11-08 to 2026-12-05.
+
+`FINDINGS/` now holds thirty-three files, one added today. Node is v22.23.5 on the eighth image as on
+the third through seventh, `xvfb-run` is at `/usr/bin/xvfb-run`, and `node_modules/`, `out/` and
+`test-results/` are all absent, which is what `TEST-STATE.md` predicted for this arrival.
+`git rev-parse --is-shallow-repository` read true and `git fetch --unshallow origin main` was needed
+again before the `da85a6b` comparisons; after it the history is 115 commits from the root, with
+`da85a6b` 81 back and `3e416c5` 100.
+
+The repository-channel check of 2026-10-12 was repeated: zero issues, open or closed, and zero pull
+requests, open, closed or merged. That is the fifty-fifth date it has been made, and no answer to
+anything under "What's waiting on Jack" has arrived through the repository on any of them. Nothing
+has reached this repository from outside the routine in eighty days, the last shift to run a suite
+was 7A on 2026-09-16, and shift 1B has now been deferred eighty-six times — six firings taking a
+substitute cloud row and eighty skipping. The timing gap is untouched and held for the eighty-fourth
+shift running: `structure` 0.3 seconds against 10.1, `compilestore` 0.4 against 17.0, and
+`bookrender` 4.0 against 420.3.
+
+No notification was sent. The thirteenth falls due on 2026-12-08 under the weekly condition the
+2026-09-23 entry set, and this date is not it; the one thing this firing learned is a reading of its
+own container, which the 2026-11-06 entry established does not meet the send-anyway condition on its
+own, and the repository-channel check found nothing arriving from outside. The twelve sent so far
+went on 2026-09-21, 2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27,
+2026-11-03, 2026-11-10, 2026-11-17, 2026-11-24 and 2026-12-01, and none has been answered.
