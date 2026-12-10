@@ -5428,3 +5428,78 @@ firing's own container is the routine's own output and does not meet that condit
 reasoning 2026-11-06 through 2026-12-08 all recorded. The thirteen sent so far went on 2026-09-21,
 2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27, 2026-11-03, 2026-11-10,
 2026-11-17, 2026-11-24, 2026-12-01 and 2026-12-08, and none has been answered.
+
+## 2026-12-10 — cloud shift, skipped
+
+`TEST-STATE.md` named shift 1B, which `TEST-SHIFT.md`'s "Which shifts can run where" lists as local,
+so this firing could not take it. `TEST-WORKBOOK.md` still marks all six cloud-capable rows done —
+2A, 2B, 3A, 4A, 6B and 7A's review half, closed 2026-09-11 through 2026-09-16 — and its table is
+unchanged, confirmed by an empty `git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md`. With no
+cloud-capable row outstanding, the cloud section's skip path applies: this entry, a full rewrite of
+`TEST-STATE.md`, a commit and a push, with the checkout otherwise read only. That is the
+eighty-fifth consecutive skip. No install, no build and no suite run.
+
+The container image held for the first time since it appeared. The pack read before unshallowing is
+`pack-193715c07f6f4a88d5810d60da9ba0e6b4519b9f` at 20,652,074 bytes, matching the tenth image in
+both name and byte count, and its date is unchanged at 1796782070. Interval ten is therefore open at
+one day or more and the nine closed intervals still read 5, 5, 1, 5, 8, 2, 1, 3 and 1, with nothing
+added to them today. An identical byte count under an identical name is what a hold looks like, but
+the name is what settles it; yesterday's caution, that a count close to one already recorded is no
+evidence of a hold, is untouched by a count that matches exactly. In
+`FINDINGS/2026-12-10-tenth-image-held.md`.
+
+The arrival was the detached, image-behind shape: `HEAD` detached at `bdb022a`, `main` and
+`origin/main` both stale at `9dba30b`, a clean tree, 6 loose objects counted before any fetch, three
+lines in `.git/logs/HEAD`, and a gap of 1 read with `git rev-list --count main..origin/main` after
+the fetch and before the merge. The rescue sequence `git fetch origin main`, `git checkout main`,
+`git merge --ff-only origin/main` was needed and worked, the working tree reverting to the image's
+commit at the checkout and returning at the merge. That is twenty-three readings of this shape in
+thirty-three since 2026-11-08, against ten of the attached, image-current shape.
+
+The gap commit `bdb022a` is yesterday's push and has the usual shape by
+`git diff-tree -r --name-status`: an added `FINDINGS/` file with `TEST-LOG.md` and `TEST-STATE.md`
+modified. So `n` is 1 and `k` is 1, the share rule `4n + 2k` gives 6, and 6 is the count read.
+Six-per-commit gives 6 as well, this being the `k = n` case, so this is the fourteenth agreement
+between the two rules and separates them no better than the thirteen before it. Eighty-five
+consecutive skip commits of one shape is still why no gap has.
+
+One span is new in kind. Only one of the four lines across the three files under `.git/logs` is this
+firing's — the third line of `.git/logs/HEAD`, stamped 1796868466 — while the other three carry the
+image's second, 1796782070, and `refs/remotes/origin/main` was not updated by provisioning at all.
+The difference is 86,396 seconds, four short of a whole day. It is a span from an image's build to a
+later firing's provisioning write, has one reading, and is neither a provisioning pair nor a
+build-to-build span: the provisioning series stands at four readings of 86,400, 86,435, 86,407 and
+86,394 seconds between two provisioning writes, and yesterday's firing made none, the image having
+been current. It joins neither series, is not halved into one, and its closeness to 86,400 and to the
+86,394 already recorded is not evidence that the two kinds measure the same thing.
+
+Nothing under `src/` or `tests/` has changed since `da85a6b` of 2026-09-16: `git diff --stat da85a6b
+HEAD -- src tests` was empty. `git rev-parse --is-shallow-repository` read true and
+`git fetch --unshallow origin main` was needed again before that comparison; after it the history is
+120 commits from the root, with `da85a6b` 86 back and `3e416c5` 105, and the unshallow's own pack is
+`pack-41ac073e02d7c042a2c1e103ed04be132dc478d2` at 812,361 bytes against yesterday's 812,360 over a
+history one commit shorter, which is one byte for one commit and adds nothing to the already-ruled-out
+reading of a byte delta as a per-commit cost. `FINDINGS/` now holds thirty-eight files, one added
+today, the routine's own thirty-one across thirty dates. Node is v22.23.5 on the tenth image as on
+the third through ninth, `xvfb-run` is at `/usr/bin/xvfb-run`, and `node_modules/`, `out/` and
+`test-results/` are all absent, as `TEST-STATE.md` predicted for this arrival.
+
+A multi-revision `git rev-parse --short HEAD main origin/main` failed again with `fatal: Needed a
+single revision` and printed nothing, on git 2.43.0 with `HEAD` attached after the merge, confirming
+the 2026-11-23 reading a second time; `git show-ref` served instead.
+
+The repository-channel check of 2026-10-12 was repeated: zero issues, open or closed, zero pull
+requests, open, closed or merged, and `main` the only branch. That is the sixtieth date it has been
+made, and no answer to anything under "What's waiting on Jack" has arrived through the repository on
+any of them. Nothing has reached this repository from outside the routine in eighty-five days, the
+last shift to run a suite was 7A on 2026-09-16, and shift 1B has now been deferred ninety-one times —
+six firings taking a substitute cloud row and eighty-five skipping. The timing gap is untouched and
+held for the eighty-ninth shift running: `structure` 0.3 seconds against 10.1, `compilestore` 0.4
+against 17.0, and `bookrender` 4.0 against 420.3.
+
+No notification was sent. The weekly condition the 2026-09-23 entry set puts the fourteenth on
+2026-12-15, and nothing reached this repository from outside the routine today; a reading of the
+firing's own container is the routine's own output and does not meet that condition, which is the
+reasoning 2026-11-06 through 2026-12-09 all recorded. The thirteen sent so far went on 2026-09-21,
+2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27, 2026-11-03, 2026-11-10,
+2026-11-17, 2026-11-24, 2026-12-01 and 2026-12-08, and none has been answered.
