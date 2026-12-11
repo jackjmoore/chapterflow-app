@@ -6,7 +6,7 @@ Four sentences per section, six for What's in progress. Anything needing more te
 detail than two sentences goes in a `FINDINGS/` file and gets one plain sentence here
 pointing at it.
 
-Last updated: 2026-12-10, by the eighty-fifth cloud shift running to take no row and run no suite.
+Last updated: 2026-12-11, by the eighty-sixth cloud shift running to take no row and run no suite.
 
 ## Where it stands
 
@@ -17,44 +17,47 @@ spellcheck assertion and three page-count or layout assertions, one in `paginati
 `live`, which fail wherever Liberation Serif substitutes for Times New Roman, and the baseline of
 2026-09-10, 17 of 21 suites and 867 assertions, is still the only development-machine number and is
 what 1B reruns against. Nothing under `src/` or `tests/` has changed since `da85a6b` of 2026-09-16,
-confirmed on 2026-12-10 by an empty `git diff --stat da85a6b HEAD -- src tests` run after
+confirmed on 2026-12-11 by an empty `git diff --stat da85a6b HEAD -- src tests` run after
 `git fetch --unshallow origin main`, which is still the form every later firing should use for the
-reason in `FINDINGS/2026-11-08-shallow-clone-history.md`; after unshallowing the history is 120
-commits from the root, with `da85a6b` 86 back and `3e416c5` 105. `FINDINGS/` holds thirty-eight files,
-one added on 2026-12-10, and the four groups of questions under "What's waiting on Jack" are each
+reason in `FINDINGS/2026-11-08-shallow-clone-history.md`; after unshallowing the history is 121
+commits from the root, with `da85a6b` 87 back and `3e416c5` 106. `FINDINGS/` holds thirty-nine files,
+one added on 2026-12-11, and the four groups of questions under "What's waiting on Jack" are each
 traced in one of them.
 
 ## What happened last shift
 
-The cloud firing of 2026-12-10 took no row, the eighty-fifth firing running to skip: this file named
+The cloud firing of 2026-12-11 took no row, the eighty-sixth firing running to skip: this file named
 1B, which `TEST-SHIFT.md` lists as local, and `TEST-WORKBOOK.md` still marks all six cloud-capable
 rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through 2026-09-16 — its table
 unchanged, confirmed by an empty `git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md`, so it appended
-`## 2026-12-10 — cloud shift, skipped` to `TEST-LOG.md` naming 1B as the blocking row, rewrote this
+`## 2026-12-11 — cloud shift, skipped` to `TEST-LOG.md` naming 1B as the blocking row, rewrote this
 file, committed and pushed, with the checkout otherwise read only and no install, no build and no
-suite run. The tenth container image held for its first firing, the pack read before unshallowing
+suite run. The tenth container image held for a second firing, the pack read before unshallowing
 being `pack-193715c07f6f4a88d5810d60da9ba0e6b4519b9f` at 20,652,074 bytes and matching in both name
-and byte count at the unchanged date 1796782070, so interval ten is open at one day or more while the
-nine closed intervals still read 5, 5, 1, 5, 8, 2, 1, 3 and 1 with nothing added to them, and an
-exactly matching byte count leaves yesterday's caution about a merely close one untouched, in
-`FINDINGS/2026-12-10-tenth-image-held.md`. The arrival was the detached, image-behind shape — `HEAD`
-detached at `bdb022a`, `main` and `origin/main` both stale at `9dba30b`, a clean tree, 6 loose objects
-before any fetch, three lines in `.git/logs/HEAD`, a gap of 1, and the rescue sequence needed and
-working — which is twenty-three readings of this shape in thirty-three since 2026-11-08 against ten
-attached; the gap commit has the usual shape, so `n` is 1 and `k` is 1, the share rule `4n + 2k` gives
-the 6 that was read, and six-per-commit gives 6 too, the fourteenth agreement and the fourteenth to
-separate nothing. One span is new in kind: the only log line this firing wrote, the third in
-`.git/logs/HEAD` at 1796868466, sits 86,396 seconds after the image's own 1796782070, four short of a
-whole day, and being a build-to-provisioning span it joins neither the four-reading provisioning
-series of 86,400, 86,435, 86,407 and 86,394 seconds nor the three build-to-build spans, is not halved
-into either, and supports no rule on one reading. It sent no notification, the fourteenth falling due
-on 2026-12-15, and repeated the 2026-10-12 check for the sixtieth date, finding zero issues, zero pull
-requests and `main` as the only branch.
+and byte count at the unchanged date 1796782070, so interval ten is open at two days or more while
+the nine closed intervals still read 5, 5, 1, 5, 8, 2, 1, 3 and 1 with nothing added to them, and the
+image is now three firings old from 2026-12-09. The arrival was the detached, image-behind shape —
+`HEAD` detached at `309ffa4`, `main` and `origin/main` both stale at `9dba30b`, a clean tree, 12
+loose objects before any fetch, three lines in `.git/logs/HEAD`, a gap of 2, and the rescue sequence
+needed and working — which is twenty-four readings of this shape in thirty-four since 2026-11-08
+against ten attached; both gap commits have the usual shape, so `n` is 2 and `k` is 2, the share rule
+`4n + 2k` gives the 12 that was read, and six-per-commit gives 12 too, the fifteenth agreement and
+the fifteenth to separate nothing. The one new reading bounds a kind rather than extending it: the
+build-to-provisioning span read at 172,801 seconds is the same image build measured to this firing's
+provisioning write, so it differs from yesterday's 86,396 by the distance between the two
+provisioning writes, 86,396 plus 86,405 equals 172,801 was checked rather than assumed, and that kind
+still has one reading and can gain a second only across a change of image, while the provisioning
+series itself gains a genuine fifth reading, today and yesterday both having had a non-zero gap, and
+now reads 86,400, 86,435, 86,407, 86,394 and 86,405 seconds, all distinct, spanning 41 seconds with
+the fifth inside the range the first four already had, so no bound moved, in
+`FINDINGS/2026-12-11-build-span-not-independent.md`. It sent no notification, the fourteenth falling due on
+2026-12-15, and repeated the 2026-10-12 check for the sixty-first date, finding zero issues, zero
+pull requests and `main` as the only branch.
 
 ## What's in progress
 
-Shift 1B is still next and still local, deferred ninety-one times over 2026-09-11 to 2026-12-10 —
-six firings that took a substitute cloud row and eighty-five that skipped. Its brief is three parts
+Shift 1B is still next and still local, deferred ninety-two times over 2026-09-11 to 2026-12-11 —
+six firings that took a substitute cloud row and eighty-six that skipped. Its brief is three parts
 of work for the machine: rerun `polish` and `searchui` to sort timing from regression, two concurrent
 `--no-prepare` runs to prove the dynamic port fix, and record a second `bookrender` duration against
 the 420.3 seconds of 2026-09-10 — part 3, the structure suite's stale header, reduces to three
@@ -64,18 +67,18 @@ deleting the folder and quoting the target per
 2026-09-16 returned `polish` 114 of 114, `searchui` 96 of 96 and `bookrender` at 4.0 seconds on a
 different machine. Seven rows are outstanding and all seven are local — 1B, 3B, 4B, 5A, 5B, 6A, 7B
 — along with the flake half of 7A, so nothing in this workbook is cloud-capable any more and every
-firing after 2026-12-10 skips the same way until the local rows are run or week two is planned with
-cloud-capable rows in it. Week two is unplanned eighty-five days past the end of week one, and three
+firing after 2026-12-11 skips the same way until the local rows are run or week two is planned with
+cloud-capable rows in it. Week two is unplanned eighty-six days past the end of week one, and three
 of the four groups of questions below would change what a test asserts, so they are worth answering
-before it is planned. The timing gap held for the eighty-ninth shift running: `structure`
+before it is planned. The timing gap held for the ninetieth shift running: `structure`
 0.3 seconds against 10.1, `compilestore` 0.4 against 17.0, and `bookrender` 4.0 against 420.3.
 
 ## What's waiting on Jack
 
-Whether the daily cloud routine should keep firing, now that 2026-09-17 through 2026-12-10 have
-each appended a skip entry and, on thirty dates out of eighty-five, thirty-one findings files, which
-is the only outcome available to it until week two is planned or the local rows are run; thirteen
-notifications have carried this question, on 2026-09-21, 2026-09-22, 2026-09-29, 2026-10-06,
+Whether the daily cloud routine should keep firing, now that 2026-09-17 through 2026-12-11 have
+each appended a skip entry and, on thirty-one dates out of eighty-six, thirty-two findings files,
+which is the only outcome available to it until week two is planned or the local rows are run;
+thirteen notifications have carried this question, on 2026-09-21, 2026-09-22, 2026-09-29, 2026-10-06,
 2026-10-13, 2026-10-20, 2026-10-27, 2026-11-03, 2026-11-10, 2026-11-17, 2026-11-24, 2026-12-01 and
 2026-12-08, all thirteen are unanswered, no issue or pull request carries an answer either, and the
 fourteenth falls due on 2026-12-15. Whether `documentImageStore.deleteImage` should ever be called,
@@ -97,8 +100,8 @@ confirmation, whether `pagination` and `live` should hold page-count and layout 
 since three of them fail on any machine without Times New Roman and `TESTING-PLAN.md`'s font
 constraint says nothing may assert them, and whether `scripts/make-demo-project.mjs` should reject a
 relative target outright, a one-line main-process change that could carry a test beside it, raised
-in `FINDINGS/2026-11-06-mangled-path-folder.md`. Nothing new was added to this list on 2026-12-10,
-which is the thirty-fifth date running that nothing was: everything the firing learned was a reading
+in `FINDINGS/2026-11-06-mangled-path-folder.md`. Nothing new was added to this list on 2026-12-11,
+which is the thirty-sixth date running that nothing was: everything the firing learned was a reading
 of its own container, and none of it changes a test or needs a decision.
 
 ## What's been ruled out
@@ -118,7 +121,7 @@ since the image was taken while the image's date moves without notice, read with
 `git rev-list --count main..origin/main` after a fetch per `FINDINGS/2026-11-15-image-held.md` and
 `FINDINGS/2026-11-19-image-moved-after-one-firing.md`; predicting when the image next moves is ruled
 out with it, the nine closed intervals between the ten known images reading 5, 5, 1, 5, 8, 2, 1, 3
-and 1 with interval ten still open at one day or more, so no five-day rule may be rediscovered from
+and 1 with interval ten still open at two days or more, so no five-day rule may be rediscovered from
 the first four, no upper bound taken from the nine, no floor from either one, no length discounted for
 being absent from the series, which is the mistake 2026-12-08 made, and no length credited for
 recurring, which is the matching error the third reading of 1 invites, in
@@ -132,98 +135,105 @@ signature is ruled out, the signature being name and byte count together, and re
 as ordered at all is ruled out with it, the tenth image's pack being 13,185 bytes smaller than the
 ninth's over one added commit and 1,827 larger than the eighth's over two, so a count may not order
 two images and a count close to one already recorded is no evidence the image held, the name settling
-that alone, which an exactly matching count on 2026-12-10 does not weaken; reading the pack byte
-delta as a per-commit cost is ruled out with that, nine readings of 4,461, 3,134, 3,402, 2,590, 4,963,
-5,187, 7,685, 5,004 and −13,185 bytes a commit neither falling nor holding nor keeping a sign, and the
-unshallow pack's one byte for one commit on 2026-12-10 adding nothing to it, in
-`FINDINGS/2026-12-09-tenth-image-pack-shrank.md` and `FINDINGS/2026-11-24-fifth-image.md`. Settling
-which of a transcription slip or a byte-identical rebuild produced the eighth image's 1796436466 on
-2026-12-05 against 1796436464 on 2026-12-06 and 2026-12-07 is beyond reach entirely, that pack being
-gone from any container the routine sees, with the slip still the plainer reading on simplicity alone,
-in `FINDINGS/2026-12-06-eighth-image-held-pack-date.md`,
+that alone, which exactly matching counts on 2026-12-10 and 2026-12-11 do not weaken; reading the
+pack byte delta as a per-commit cost is ruled out with that, nine readings of 4,461, 3,134, 3,402,
+2,590, 4,963, 5,187, 7,685, 5,004 and −13,185 bytes a commit neither falling nor holding nor keeping a
+sign, and the unshallow pack's one byte for one commit on 2026-12-10 and 40,945 for two on 2026-12-11
+adding nothing to it, in `FINDINGS/2026-12-09-tenth-image-pack-shrank.md` and
+`FINDINGS/2026-11-24-fifth-image.md`; the unshallow pack's own name changing while the image holds is
+expected, that pack being built from the tip, as 2026-12-11 read. Settling which of a transcription
+slip or a byte-identical rebuild produced the eighth image's 1796436466 on 2026-12-05 against
+1796436464 on 2026-12-06 and 2026-12-07 is beyond reach entirely, that pack being gone from any
+container the routine sees, with the slip still the plainer reading on simplicity alone, in
+`FINDINGS/2026-12-06-eighth-image-held-pack-date.md`,
 `FINDINGS/2026-12-07-eighth-image-held-twice.md` and
 `FINDINGS/2026-12-08-ninth-image-interval-three.md`. Reading the firing-to-firing spacing of the
-provisioning write as fixed is ruled out, four pairs reading 86,400, 86,435, 86,407 and 86,394
-seconds, all distinct, spanning 41 seconds and bracketing 86,400 on both sides, and supporting no
-replacement rule either, in `FINDINGS/2026-12-07-eighth-image-held-twice.md`; a gap-0 date adds
-no value to that series because provisioning writes nothing inside `.git` there, so a span across or
-into such a date is not a pair and must not be halved into one, which also covers the three
-build-to-build spans of 86,402, 259,200 and 86,406 seconds, one exact and two a few seconds above a
-whole number of days, three readings supporting no rule and the exactness no more a scheduling floor
-than the first provisioning pair's was; and the single build-to-provisioning span of 86,396 seconds
-read on 2026-12-10 is a third kind that joins neither series and supports no rule on one reading, its
-nearness to 86,400 and to the 86,394 in the provisioning series being no evidence the kinds measure
-the same thing, in `FINDINGS/2026-12-10-tenth-image-held.md`. That provisioning clones the repository
-afresh each session, every pack date therefore being a clone time and an image's build time, was
-settled on 2026-11-25 in `FINDINGS/2026-11-25-pack-predates-firing.md` and held again on 2026-12-10,
-where three of the four lines across the three files under `.git/logs` carried the pack's own second
-of 1796782070 and only this firing's top-up line did not; expecting a firing's own writes inside
-`.git` to reach the next one stays ruled out on every date from 2026-11-08 to 2026-12-10. Also ruled
-out is reading six objects per commit as the top-up rule, and with it reading the gap alone as the
-count, the objects being the closure of the commits pushed since the image was taken with a commit's
-share whatever that commit touched, whose closed form for the two commit shapes the routine produces
-is `objects = 4n + 2k` for a gap `n` and `k` commits adding a findings file, fitting all nineteen
-counts read to date, holding only while every commit in the range touches that same set of paths, and
-demonstrated across `FINDINGS/2026-11-17-image-fifth-firing.md`,
-`FINDINGS/2026-11-23-same-gap-different-count.md` and `FINDINGS/2026-11-28-gap-four-third-count.md`;
-reading an agreement between the two rules as evidence for either is ruled out, six-per-commit being
-the special case `k = n`, and all fourteen agreements — 2026-11-26 through 2026-11-30, 2026-12-01,
-2026-12-03 and 2026-12-04 through 2026-12-10 — having fallen either on gaps whose commits were all of
-that one shape or on a gap of 0 where both rules can only give zero, so only a gap holding commits of
-at least two shapes can separate them, which eighty-five consecutive skip commits of identical shape
-is why no gap has.
+provisioning write as fixed is ruled out, five pairs reading 86,400, 86,435, 86,407, 86,394 and
+86,405 seconds, all distinct, spanning 41 seconds and bracketing 86,400 on both sides, and supporting
+no replacement rule either, in `FINDINGS/2026-12-07-eighth-image-held-twice.md` and
+`FINDINGS/2026-12-11-build-span-not-independent.md`; a gap-0 date adds no value to that series
+because provisioning writes nothing inside `.git` there, so a span across or into such a date is not
+a pair and must not be halved into one, which also covers the three build-to-build spans of 86,402,
+259,200 and 86,406 seconds, one exact and two a few seconds above a whole number of days, three
+readings supporting no rule and the exactness no more a scheduling floor than the first provisioning
+pair's was. Accumulating build-to-provisioning spans while an image holds is ruled out as a way to
+give that kind a second reading: both endpoints share the image's build time, so the difference
+between two such spans is the provisioning pair between them — 86,396 plus 86,405 equals the 172,801
+read on 2026-12-11 — and a series of them is the provisioning series with one unmeasured constant
+added to every term, leaving the kind at one reading until the image moves, in
+`FINDINGS/2026-12-11-build-span-not-independent.md`; the nearness of 86,396 or 172,801 to a multiple
+of 86,400 is the nearness of that pair to 86,400 and is no evidence the two kinds measure the same
+thing. That provisioning clones the repository afresh each session, every pack date therefore being a
+clone time and an image's build time, was settled on 2026-11-25 in
+`FINDINGS/2026-11-25-pack-predates-firing.md` and held again on 2026-12-11, where three of the four
+lines across the three files under `.git/logs` carried the pack's own second of 1796782070 and only
+this firing's top-up line did not; expecting a firing's own writes inside `.git` to reach the next one
+stays ruled out on every date from 2026-11-08 to 2026-12-11. Also ruled out is reading six objects
+per commit as the top-up rule, and with it reading the gap alone as the count, the objects being the
+closure of the commits pushed since the image was taken with a commit's share whatever that commit
+touched, whose closed form for the two commit shapes the routine produces is `objects = 4n + 2k` for
+a gap `n` and `k` commits adding a findings file, fitting all twenty counts read to date, holding only
+while every commit in the range touches that same set of paths, and demonstrated across
+`FINDINGS/2026-11-17-image-fifth-firing.md`, `FINDINGS/2026-11-23-same-gap-different-count.md` and
+`FINDINGS/2026-11-28-gap-four-third-count.md`; reading an agreement between the two rules as evidence
+for either is ruled out, six-per-commit being the special case `k = n`, and all fifteen agreements —
+2026-11-26 through 2026-11-30, 2026-12-01, 2026-12-03 and 2026-12-04 through 2026-12-11 — having
+fallen either on gaps whose commits were all of that one shape or on a gap of 0 where both rules can
+only give zero, so only a gap holding commits of at least two shapes can separate them, which
+eighty-six consecutive skip commits of identical shape is why no gap has.
 
 ## What's next
 
 A cloud shift firing next has no row to take: it should confirm from `TEST-WORKBOOK.md` that 2A, 2B,
 3A, 4A, 6B and 7A's review half are still the only cloud-capable rows and still done, append a skip
-entry naming 1B, commit, push and stop, rather than improvise a row — that is the eighty-sixth
-such firing, and the eighty-five before it are in `TEST-LOG.md` under 2026-09-17 through
-2026-12-10; the fourteenth notification falls due on 2026-12-15 under the weekly condition the
+entry naming 1B, commit, push and stop, rather than improvise a row — that is the eighty-seventh
+such firing, and the eighty-six before it are in `TEST-LOG.md` under 2026-09-17 through
+2026-12-11; the fourteenth notification falls due on 2026-12-15 under the weekly condition the
 2026-09-23 entry set, so a firing on that date sends it carrying the routine question alone, and a
 firing on any other date sends nothing unless something changes in the repository from outside the
 routine, a findings file or a reading of its own container being its own output and not meeting that
-condition, which is the reasoning 2026-11-06 through 2026-12-10 all recorded. On arrival it should
+condition, which is the reasoning 2026-11-06 through 2026-12-11 all recorded. On arrival it should
 run `git rev-parse --abbrev-ref HEAD` and `git status --short` before anything else and expect a
 clean tree, but it should read the arrival shape rather than assume one: two shapes recur and one
 mechanism explains both, now tested at gaps of 0 through 7 — provisioning tops the working tree up to
 the remote tip and leaves the branch refs at the image's commit, so `HEAD` arrives detached at the
 tip with `main` stale when the image is behind, as on 2026-11-09 through 2026-11-12, 2026-11-14
 through 2026-11-17, 2026-11-20 through 2026-11-23, 2026-11-25 through 2026-12-01, 2026-12-03,
-2026-12-06, 2026-12-07 and 2026-12-10, with three lines in `.git/logs/HEAD` of which only the last is
-the firing's, and attached with a gap of 0, zero loose objects and two lines in `.git/logs/HEAD` when
-the image is already current, as on 2026-11-13, 2026-11-18, 2026-11-19, 2026-11-24, 2026-12-02,
-2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-09; the shape tally is ten gap-0 in thirty-three
-readings counted from 2026-11-08, where the pack lineage is counted from, and nine in twenty-eight
-counted from 2026-11-13 where the vocabulary began. It should read several refs with `git show-ref`,
-or one `git rev-parse` call per revision, rather than pass `HEAD main origin/main` to a single
-`git rev-parse --short`, which takes exactly one revision and fails with
-`fatal: Needed a single revision` while printing nothing, on git 2.43.0 and regardless of whether
-`HEAD` is detached, tested both ways on 2026-11-23 and confirmed again on 2026-12-10; the sequence
-`git fetch origin main`, `git checkout main`, `git merge --ff-only origin/main` is correct under both
-shapes and was a rescue on 2026-11-20 through 2026-12-01 and again on 2026-12-03, 2026-12-06,
-2026-12-07 and 2026-12-10 and a no-op on the ten gap-0 dates, the fetch first being what makes the
-checkout's revert to the image's commit harmless, and the gap is read with
+2026-12-06, 2026-12-07, 2026-12-10 and 2026-12-11, with three lines in `.git/logs/HEAD` of which only
+the last is the firing's, and attached with a gap of 0, zero loose objects and two lines in
+`.git/logs/HEAD` when the image is already current, as on 2026-11-13, 2026-11-18, 2026-11-19,
+2026-11-24, 2026-12-02, 2026-12-04, 2026-12-05, 2026-12-08 and 2026-12-09; the shape tally is ten
+gap-0 in thirty-four readings counted from 2026-11-08, where the pack lineage is counted from, and
+nine in twenty-nine counted from 2026-11-13 where the vocabulary began. It should read several refs
+with `git show-ref`, or one `git rev-parse` call per revision, rather than pass
+`HEAD main origin/main` to a single `git rev-parse --short`, which takes exactly one revision and
+fails with `fatal: Needed a single revision` while printing nothing, on git 2.43.0 and regardless of
+whether `HEAD` is detached, tested both ways on 2026-11-23 and confirmed again on 2026-12-10. The
+sequence `git fetch origin main`, `git checkout main`, `git merge --ff-only origin/main` is correct
+under both shapes and was a rescue on 2026-11-20 through 2026-12-01 and again on 2026-12-03,
+2026-12-06, 2026-12-07, 2026-12-10 and 2026-12-11 and a no-op on the ten gap-0 dates, the fetch
+first being what makes the checkout's revert to the image's commit harmless, and the gap is read with
 `git rev-list --count main..origin/main` after the fetch and before the merge, which 2026-12-04
-through 2026-12-10 all ran in order. Once the gap and each commit's path list are known the
+through 2026-12-11 all ran in order. Once the gap and each commit's path list are known the
 loose-object count follows from the share rule in its closed form `4n + 2k`, where `k` is read from
 the commits with `git diff-tree -r --name-status` and is not derivable from the gap per
-`FINDINGS/2026-11-28-gap-four-third-count.md`, and at a gap of 1 with one findings file the count is 6
-under that rule and under six-per-commit alike, so the 6 read on 2026-12-10 tested neither; whether
-the image has moved is read from the pack's name and byte count together and read before unshallowing,
-since the unshallow writes a pack of its own — on 2026-12-10
-`pack-41ac073e02d7c042a2c1e103ed04be132dc478d2` at 812,361 bytes — and the current signature is
+`FINDINGS/2026-11-28-gap-four-third-count.md`, and at a gap of 2 with two findings files the count is
+12 under that rule and under six-per-commit alike, so the 12 read on 2026-12-11 tested neither;
+whether the image has moved is read from the pack's name and byte count together and read before
+unshallowing, since the unshallow writes a pack of its own — on 2026-12-11
+`pack-2be6ad2add0b449dc6e231e4c0e2423657f09a7c` at 853,306 bytes, whose name differs from the day
+before although the image held, that pack being built from the tip — and the current signature is
 `pack-193715c07f6f4a88d5810d60da9ba0e6b4519b9f` at 20,652,074 bytes, the tenth image at the commit
-`9dba30b`, first seen on 2026-12-09 and so one firing old, with a matching pack meaning the image
+`9dba30b`, first seen on 2026-12-09 and so two firings old, with a matching pack meaning the image
 held and a differing one meaning it moved, no further check needed, the date not part of the
 signature, the byte count carrying no order after the shrink of 2026-12-09, and a gap of 0 remaining
-a second indicator that has agreed with the signature on all thirty-three readings while the routine's
+a second indicator that has agreed with the signature on all thirty-four readings while the routine's
 daily push stays the only push to `main`. It should still expect the cloud section's
 `git pull --rebase origin main` to refuse while its own writes are unstaged, the working order being
-add, commit, rebase, push, as the 2026-11-11 through 2026-12-10 log entries all record, and before
+add, commit, rebase, push, as the 2026-11-11 through 2026-12-11 log entries all record, and before
 any comparison to a commit older than fifty back, `da85a6b` and `3e416c5` included, it should run
 `git rev-parse --is-shallow-repository` and, if true, `git fetch --unshallow origin main`, which
-touches nothing on the remote and was needed again on 2026-12-10. On the development machine the
+touches nothing on the remote and was needed again on 2026-12-11. On the development machine the
 queue is 1B first, then 3B, 4B, 5A, 5B, 6A, 7B and 7A's flake half, and row 4B's brief is unchanged —
 PDF under Electron with the same assertions via outline entries, compile index written last, and the
 font-resolution check made able to fail, for which 2026-09-16 is the demonstration, having reported
@@ -233,4 +243,4 @@ which `git checkout package-lock.json` after install and `node -e "require('elec
 needed again on 2026-09-16, and `npm run build`, which takes about a second, is what unlocks `search`,
 `rank` and `lexicon`; it will find `xvfb-run` at `/usr/bin/xvfb-run`, Node v22.23.5 on the tenth image
 as on the third through ninth, and `node_modules/`, `out/` and `test-results/` all absent, as on
-2026-12-10.
+2026-12-11.
