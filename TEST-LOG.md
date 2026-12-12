@@ -5580,3 +5580,86 @@ firing's own container is the routine's own output and does not meet that condit
 reasoning 2026-11-06 through 2026-12-10 all recorded. The thirteen sent so far went on 2026-09-21,
 2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27, 2026-11-03, 2026-11-10,
 2026-11-17, 2026-11-24, 2026-12-01 and 2026-12-08, and none has been answered.
+
+## 2026-12-12 — cloud shift, skipped
+
+`TEST-STATE.md` named shift 1B, which `TEST-SHIFT.md`'s "Which shifts can run where" lists as local.
+`TEST-WORKBOOK.md` still marks all six cloud-capable rows done — 2A on 2026-09-11, 2B on 2026-09-12,
+3A on 2026-09-13, 4A on 2026-09-14, 6B on 2026-09-15 and 7A's review half on 2026-09-16 — and its
+table is unchanged, confirmed by an empty `git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md`. With no
+cloud-capable row left to take, the cloud section's shift-selection rule applies and this firing
+skips. That is the eighty-seventh firing to skip, after the eighty-six under 2026-09-17 through
+2026-12-11. The checkout was otherwise read only: no install, no build, no suite run.
+
+The container image moved. The pack signature read before any fetch is
+`pack-c557a46bce7299db60312bca01d5c1d58d5ddfcb` at 20,738,067 bytes, against the tenth image's
+`pack-193715c07f6f4a88d5810d60da9ba0e6b4519b9f` at 20,652,074; the names differ, which settles it
+alone. The eleventh image is at `f258ffc`, three commits past the tenth image's `9dba30b` — the skip
+commits of 2026-12-09, 2026-12-10 and 2026-12-11. Interval ten therefore closes at three days, the
+tenth image having been first seen on 2026-12-09 and the eleventh on 2026-12-12, and the ten closed
+intervals between the eleven known images read 5, 5, 1, 5, 8, 2, 1, 3, 1 and 3, with interval eleven
+open at zero days or more. Three is the second reading of that length and that is no evidence for it;
+crediting a length for recurring is the error 2026-12-08 recorded against the third reading of 1.
+
+The arrival was the attached, image-current shape: `HEAD` on `main`, `main` and `origin/main` both at
+`f258ffc`, a clean tree, zero loose objects, two lines in `.git/logs/HEAD`, and a gap of 0 from
+`git rev-list --count main..origin/main` after the fetch. The rescue sequence
+`git fetch origin main`, `git checkout main`, `git merge --ff-only origin/main` was a no-op, as on
+the ten earlier gap-0 dates. This is the eleventh gap-0 reading in thirty-five counted from
+2026-11-08 and the tenth in thirty counted from 2026-11-13, and a gap of 0 has now agreed with the
+pack signature on all thirty-five readings. At a gap of 0 the share rule's closed form `4n + 2k` and
+six-per-commit both give 0, and 0 was read, so today tested neither; that is the sixteenth agreement
+and the sixteenth to separate nothing.
+
+The one new result is a build-to-build span below a whole number of days. The eleventh image's pack
+date of 1797041263 less the tenth's 1796782070 is 259,193 seconds, which is 7 seconds short of
+3 × 86,400. The four readings of that kind now run 86,402, 259,200, 86,406 and 259,193 seconds — two
+above a whole day, one exact and one below — so the earlier description of them as exact or a few
+seconds above was a property of three readings and not of the kind, and no floor at a multiple of
+86,400 survives. The exactness of the 259,200 reading now looks like coincidence rather than a
+scheduling grid, which is a reading of four numbers and is provisional. Written up in
+`FINDINGS/2026-12-12-eleventh-image-span-below-whole-day.md`.
+
+Neither timing series gained a reading. The provisioning series stays at five — 86,400, 86,435,
+86,407, 86,394 and 86,405 seconds — because a gap of 0 writes nothing inside `.git` beyond the clone,
+so this firing is not half of a pair and the span back to yesterday's provisioning write must not be
+halved into one. The build-to-provisioning kind stays at one reading, the 172,801 seconds of
+2026-12-11, even though the image moved: at a gap of 0 the pack date is this firing's clone time and
+the image's build time at once, so that span is 0 by construction and is not a measurement. That
+corrects yesterday's `TEST-STATE.md`, which said the kind could gain a second reading across a change
+of image; a change of image is necessary and not sufficient, and an image-behind arrival is what the
+kind needs. The fresh-clone finding of 2026-11-25 held again, all three lines across the three files
+under `.git/logs` carrying the pack's own second of 1797041263, there being no top-up line at a gap
+of 0.
+
+The eleventh image's pack is 85,993 bytes larger than the tenth's over three added commits, about
+28,664 bytes a commit. The ten readings of that quotient now run 4,461, 3,134, 3,402, 2,590, 4,963,
+5,187, 7,685, 5,004, −13,185 and 28,664 bytes, neither falling nor holding nor keeping a sign, so
+reading a pack byte delta as a per-commit cost stays ruled out. The unshallow's own pack is
+`pack-3470afd860802fa8b0f10ac79025ce0c070ccaf1` at 852,461 bytes, 845 smaller than yesterday's over a
+history one commit longer, which adds nothing to it.
+
+Nothing under `src/` or `tests/` has changed since `da85a6b` of 2026-09-16: `git diff --stat da85a6b
+HEAD -- src tests` was empty. `git rev-parse --is-shallow-repository` read true and
+`git fetch --unshallow origin main` was needed again before that comparison; after it the history is
+122 commits from the root, with `da85a6b` 88 back and `3e416c5` 107. `FINDINGS/` now holds forty
+files, one added today, the routine's own thirty-three across thirty-two dates. Node is v22.23.5 on
+the eleventh image as on the third through tenth, `xvfb-run` is at `/usr/bin/xvfb-run`, and
+`node_modules/`, `out/` and `test-results/` are all absent, as `TEST-STATE.md` predicted for this
+arrival.
+
+The repository-channel check of 2026-10-12 was repeated: zero issues, open or closed, zero pull
+requests, open, closed or merged, and `main` the only branch. That is the sixty-second date it has
+been made, and no answer to anything under "What's waiting on Jack" has arrived through the
+repository on any of them. Nothing has reached this repository from outside the routine in
+eighty-seven days, the last shift to run a suite was 7A on 2026-09-16, and shift 1B has now been
+deferred ninety-three times — six firings taking a substitute cloud row and eighty-seven skipping.
+The timing gap is untouched and held for the ninety-first shift running: `structure` 0.3 seconds
+against 10.1, `compilestore` 0.4 against 17.0, and `bookrender` 4.0 against 420.3.
+
+No notification was sent. The weekly condition the 2026-09-23 entry set puts the fourteenth on
+2026-12-15, and nothing reached this repository from outside the routine today; a reading of the
+firing's own container is the routine's own output and does not meet that condition, which is the
+reasoning 2026-11-06 through 2026-12-11 all recorded. The thirteen sent so far went on 2026-09-21,
+2026-09-22, 2026-09-29, 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27, 2026-11-03, 2026-11-10,
+2026-11-17, 2026-11-24, 2026-12-01 and 2026-12-08, and none has been answered.
