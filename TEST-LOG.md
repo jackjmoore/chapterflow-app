@@ -6029,3 +6029,88 @@ routine's own output and does not meet the condition on its own, which is the re
 through 2026-12-15 all recorded. The fourteen sent so far, on 2026-09-21, 2026-09-22, 2026-09-29,
 2026-10-06, 2026-10-13, 2026-10-20, 2026-10-27, 2026-11-03, 2026-11-10, 2026-11-17, 2026-11-24,
 2026-12-01, 2026-12-08 and 2026-12-15, are all unanswered.
+
+## 2026-12-17 — cloud shift, skipped
+
+No row was taken, the ninety-second firing running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md` lists under "Which shifts can run where" as local, and `TEST-WORKBOOK.md` still
+marks all six cloud-capable rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through
+2026-09-16 — its table unchanged, confirmed by an empty
+`git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md`. So the cloud section's shift-selection rule
+leaves nothing to take. No install, no build and no suite run; the checkout was otherwise read only.
+Shift 1B has now been deferred ninety-eight times — six firings taking a substitute cloud row and
+ninety-two skipping — and the last shift to run a suite was 7A on 2026-09-16.
+
+The image moved, and its date is the substantive result. The pack read before any fetch is
+`pack-7815e19dd2a046cf25e355f0cd862d70b8349817` at 20,775,886 bytes, with its `.idx` at 20,476 and
+its `.rev` at 2,824, against the twelfth image's `pack-75204c9cef4921d28f98e93fa728f7f492b2f50a` at
+20,757,842, 20,364 and 2,808; the commit carried is `9d1d983`, two past the twelfth image's
+`7aebe7d`. This is the thirteenth image, and interval twelve closes at two days, the closed intervals
+now reading 5, 5, 1, 5, 8, 2, 1, 3, 1, 3, 3 and 2 days with interval thirteen open — the second
+reading of 2 is not a pattern and no length is credited for recurring, which is the ruling that
+covered the third reading of 1 and the third of 3. The pack is 18,044 bytes larger over two added
+commits, a twelfth reading in a series that carries no order and no per-commit cost. The `.rev` sits
+4 ms after the other two files at 02:07:57.020861084 against 02:07:57.016861084, where the twelfth
+image's three files shared a date to the nanosecond; that is 4 ms inside one clone and is recorded
+only so it is not later read as a second write.
+
+The pack date reads 2026-12-17 02:07:57.016861084, which is 15.545221942 seconds after the twelfth
+image's 02:07:41.471639142 as read on 2026-12-15, or 14.182127146 after the 02:07:42.834733938 read
+on 2026-12-16. The span is therefore 172,815.545221942 seconds on the first reading and
+172,814.182127146 on the second, two days plus fourteen or fifteen seconds either way. Yesterday's
+entry dismissed the seconds on top of the build-to-build spans because the five deviations of +2, 0,
++6, −6 and −3 were the size of the 1.363094796-second disagreement between two readings of one pack;
+a deviation above fourteen seconds is about eleven times that, so the dismissal was right in its
+conclusion and wrong in its reason. The six deviations now run from −6 to +15.5 seconds, a spread of
+about 21.5 seconds, and that is the magnitude 2026-12-16 left doubtful: it read the provisioning
+series' 41-second spread and the withdrawn band's nine seconds as agreeing in direction and not in
+magnitude, with the 41-second spread implying a wander nearer twenty seconds either side than nine,
+and a 21.5-second spread measured in the other series is that larger figure. The two series agree in
+magnitude once the nine-second figure is dropped, which it already was. The spans are still not
+readable to the second — six deviations spanning 21.5 seconds bound the wobble and are not a
+quantity to accumulate or predict from — and the reading is conditional on the account carried
+forward from 2026-12-16, that a pack inside an image is written once and keeps its mtime; under the
+other account this is not a build-to-build span at all. Nothing today separates the two accounts.
+Traced in `FINDINGS/2026-12-17-thirteenth-image-second-deviation-above-noise.md`.
+
+02:07:57 falls outside the withdrawn 02:07:43 to 02:07:50 band and outside the 02:07:41 to 02:07:50
+re-fit that 2026-12-15 ruled out as the same mistake one reading later; re-fitting now to 02:07:41
+through 02:07:57 would be that mistake a third time. Two readings have fallen outside an envelope
+drawn over five, which is why the envelope was never a bound. What holds is the minute and nothing
+narrower: ten readings now fall inside 02:07 against a 02:07 UTC firing, so an image is built at a
+firing.
+
+The arrival was the gap-0 shape, leaving thirteen gap-0 in forty readings counted from 2026-11-08 and
+twelve in thirty-five from 2026-11-13: `HEAD` attached at `main`, both `refs/heads/main` and
+`refs/remotes/origin/main` current at `9d1d983`, a clean tree, two lines in `.git/logs/HEAD` neither
+of them this firing's, and zero loose objects. Refs were read with `git show-ref`. The gap read 0
+from `git rev-list --count main..origin/main` after `git fetch origin main` and before the merge, so
+the share rule `4n + 2k` at `n = 0` gives 0 against the zero counted, the twenty-sixth count it fits
+and the twenty-first agreement with six-per-commit, which a gap of 0 separates no better than it ever
+has. The rescue sequence `git fetch origin main`, `git checkout main`, `git merge --ff-only
+origin/main` was a no-op, the thirteenth time on a gap-0 date. A gap of 0 arriving with a changed
+signature is the rebuild pairing, the image sitting at the remote tip, which is where it is
+immediately after a rebuild, so the two indicators agree on a fortieth reading. Both reflog lines
+carry 1797473277, the pack's own second, so nothing inside `.git` was written after the clone the
+image carries; 2026-12-15, the other gap-0 date on which a new image arrived, read the same way at
+1797300461, which makes this the second instance of that correspondence and means a gap-0 date gives
+one write and not two readings. The provisioning series therefore takes no reading and stays at six —
+86,400, 86,435, 86,407, 86,394, 86,405 and 86,402 seconds — and the 86,409 seconds from 2026-12-16's
+provisioning write at 1797386868 to this pack's second is not a pair, its second term being a build
+write.
+
+Nothing under `src/` or `tests/` has changed since `da85a6b` of 2026-09-16: `git diff --stat
+da85a6b HEAD -- src tests` was empty. `git rev-parse --is-shallow-repository` read true and
+`git fetch --unshallow origin main` was needed again before that comparison; after it the history is
+127 commits from the root, with `da85a6b` 93 back and `3e416c5` 112. The unshallow's own pack is
+`pack-fbe0c6e82f09b5ef7a3118350d2c2041dddd2366` at 864,545 bytes over 127 commits, 613 smaller than
+2026-12-16's 865,158 over 126, a fifth consecutive tip-built reading after +4,675, −3,062, +6,254 and
++4,830 bytes over one added commit each.
+
+The repository-channel check of 2026-10-12 was repeated for the sixty-seventh date: zero issues open
+or closed, zero pull requests open, closed or merged, and `main` the only branch, local and remote.
+Nothing has reached this repository from outside the routine in ninety-two days. No notification was
+sent; the fifteenth falls due on 2026-12-22 under the weekly condition the 2026-09-23 entry set, and
+a reading of this firing's own container is the routine's own output and does not meet the condition
+for sending one off-schedule. Nothing was added to "What's waiting on Jack", the forty-second date
+running that nothing was.
