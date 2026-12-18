@@ -6114,3 +6114,100 @@ sent; the fifteenth falls due on 2026-12-22 under the weekly condition the 2026-
 a reading of this firing's own container is the routine's own output and does not meet the condition
 for sending one off-schedule. Nothing was added to "What's waiting on Jack", the forty-second date
 running that nothing was.
+
+## 2026-12-18 — cloud shift, skipped
+
+No row was taken, the ninety-third firing running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md` lists under "Which shifts can run where" as local, and `TEST-WORKBOOK.md` still
+marks all six cloud-capable rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through
+2026-09-16 — its table unchanged, confirmed by an empty
+`git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md`. So the cloud section's shift-selection rule
+leaves nothing to take. No install, no build and no suite run; the checkout was otherwise read only.
+Shift 1B has now been deferred ninety-nine times — six firings taking a substitute cloud row and
+ninety-three skipping — and the last shift to run a suite was 7A on 2026-09-16.
+
+The image held. The pack read before any fetch is `pack-7815e19dd2a046cf25e355f0cd862d70b8349817` at
+20,775,886 bytes, with its `.idx` at 20,476 and its `.rev` at 2,824, every number matching the
+thirteenth image as read on 2026-12-17, and the commit carried is still `9d1d983`. Interval thirteen
+is open at two days or more; the twelve closed intervals still read 5, 5, 1, 5, 8, 2, 1, 3, 1, 3, 3
+and 2 days, and nothing today revives predicting when the image next moves.
+
+The substantive result is a disagreement in a number that cannot disagree. `.git/logs/HEAD` arrived
+with three lines, the first two being the image's own clone writes and the two lines 2026-12-17 read.
+Both carry 1797473276, which is 2026-12-17 02:07:56 UTC. Yesterday's entry and
+`FINDINGS/2026-12-17-thirteenth-image-second-deviation-above-noise.md` both record those same two
+lines at 1797473277, a second later, and yesterday's file states it twice, once in its arrival table
+and once as "Both reflog lines carry 1797473277, the pack's own second". A reflog line's seconds
+field is a literal integer in a text file, written once when the clone ran; it is content and not an
+mtime, so it cannot be re-materialised at another value the way a file date can, and two readings
+giving 1797473276 and 1797473277 cannot both be readings of one file. Two accounts fit and this
+container separates neither: one build read twice with one transcription derived from the pack rather
+than read, or two builds of the thirteenth image about a third of a second apart straddling
+02:07:57.0, which would share a pack name and byte count and so be invisible to the signature, the
+blind spot 2026-12-16 named. Each container is internally consistent — today's reflog second and
+today's truncated pack second are both 02:07:56, yesterday's were both 02:07:57 — so both readings
+report the correspondence and differ only in where the pair sits, which makes the correspondence weak
+evidence and not strong.
+
+Three things follow. The reflog second is read from the file and transcribed as its own number, never
+written as the pack's second. The 1.363094796-second figure from 2026-12-16 is no longer established
+as noise in the measurement, since under the second account it is two real writes, so yesterday's
+reasoning that a deviation of about 15.5 seconds is about eleven times the noise loses its
+denominator while its conclusion survives by the weaker route that 15.5 seconds exceeds any
+disagreement yet seen between two readings of one pack. And the first term of a build-to-provisioning
+span is ambiguous by a whole second rather than a fraction, the second instance after 2026-12-16's
+86,406 against 86,407, that kind staying ruled out entirely.
+
+The pack itself read 2026-12-17 02:07:56.691539721, which is 0.325321363 seconds before yesterday's
+02:07:57.016861084 for the same three files, the 4 ms offset of the `.rev` reproducing exactly. That
+is the second pair of same-pack readings on record, both under two seconds. With two readings of the
+twelfth image's pack and now two of the thirteenth's, the interval-twelve span has four values —
+172,815.545221942, 172,814.182127146, 172,815.219900579 and 172,813.856805783 seconds — one span
+spread over 1.688416159 seconds and in every case two days plus thirteen to sixteen seconds, so
+yesterday's conclusion holds and its exact figure does not. The six build-to-build deviations run
++2, 0, +6, −6, −3 and somewhere in +13.9 to +15.5 seconds, about 21.5 seconds of spread that bounds
+the wobble without being a quantity. 02:07:56 falls outside the withdrawn 02:07:43 to 02:07:50 band
+as 02:07:57 did, and re-fitting the band to new extremes would be the third attempt at one mistake;
+eleven readings now fall inside the 02:07 minute against a 02:07 UTC firing and nothing narrower
+holds.
+
+The unshallow pack contradicted the account carried in the state file. `git fetch --unshallow origin
+main` wrote `pack-fbe0c6e82f09b5ef7a3118350d2c2041dddd2366` at 864,545 bytes over a history of 128
+commits, the same name and the same byte count as yesterday's over 127; a pack's name is the SHA of
+its content, so the two fetches transferred the same object set. Five consecutive readings before
+this one changed name over one added commit each, which is what "built from the tip" rested on, and
+the sixth did not, so that account is withdrawn. Neither replacement fits both pairs: building from
+the shallow boundary explains today, `ca5766d` having been local before the unshallow, but not
+2026-12-15 against 2026-12-16 where the image held and the pack changed; building from the client's
+`have` set explains that pair but then today's should have differed too. Reading the unshallow
+pack's name or byte count as a series tracking history length is ruled out, and the five deltas of
++4,675, −3,062, +6,254, +4,830 and −613 bytes are not a series with a sixth term of 0.
+
+The arrival was the image-behind shape, the twenty-eighth in forty-one readings counted from
+2026-11-08 and the twenty-fourth in thirty-six from 2026-11-13, leaving the gap-0 counts at thirteen
+and twelve: `HEAD` detached at `ca5766d`, both `refs/heads/main` and `refs/remotes/origin/main` at
+the image's `9d1d983`, a clean tree, three lines in `.git/logs/HEAD` of which only the last at
+1797559666 is this firing's, and 6 loose objects. Refs were read with `git show-ref`. The gap read 1
+from `git rev-list --count main..origin/main` after `git fetch origin main` and before the merge, and
+`git diff-tree -r --name-status ca5766d` gives one added findings file and two modified documents, so
+`k = 1` and the share rule `4n + 2k` gives 6 against the 6 counted, the twenty-seventh count it fits.
+Six-per-commit gives 6 as well, `k` equalling `n`, so this is the twenty-second agreement and
+separates the rules no better than the twenty-one before it. The sequence `git fetch origin main`,
+`git checkout main`, `git merge --ff-only origin/main` fast-forwarded one commit, 3 files changed,
+372 insertions and 140 deletions. The provisioning write at 1797559666 is 2026-12-18 02:07:46 UTC and
+adds no reading to the provisioning series, which stays at six, because 2026-12-17 was a gap-0 date
+that wrote nothing inside `.git` beyond the clone, so 2026-12-16 and today are not consecutive
+image-behind dates and the span between them must not be halved into one firing interval.
+
+The container read Node v22.23.5 as on the third through twelfth images, `xvfb-run` at
+`/usr/bin/xvfb-run`, and `node_modules/`, `out/` and `test-results/` all absent.
+`git rev-parse --is-shallow-repository` read true and the unshallow was needed again before any
+comparison to `da85a6b`; after it the history is 128 commits from the root, with `da85a6b` 94 back
+and `3e416c5` 113. `git diff --stat da85a6b HEAD -- src tests` is empty, so nothing under `src/` or
+`tests/` has changed since 2026-09-16. The 2026-10-12 check ran for the sixty-eighth date and found
+zero issues, zero pull requests and `main` as the only branch.
+
+No notification was sent; the fifteenth falls due on 2026-12-22 under the weekly condition the
+2026-09-23 entry set, and nothing changed in the repository from outside the routine. Traced in
+`FINDINGS/2026-12-18-thirteenth-image-held-reflog-second-disagrees.md`, which `FINDINGS/` now holds
+as its forty-sixth file.
