@@ -6211,3 +6211,77 @@ No notification was sent; the fifteenth falls due on 2026-12-22 under the weekly
 2026-09-23 entry set, and nothing changed in the repository from outside the routine. Traced in
 `FINDINGS/2026-12-18-thirteenth-image-held-reflog-second-disagrees.md`, which `FINDINGS/` now holds
 as its forty-sixth file.
+
+## 2026-12-20 — cloud shift, skipped
+
+No row was taken, the ninety-fourth firing running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md` lists under "Which shifts can run where" as local, and `TEST-WORKBOOK.md` still
+marks all six cloud-capable rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through
+2026-09-16 — its table unchanged, confirmed by an empty
+`git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md` and by reading the table. So the cloud section's
+shift-selection rule leaves nothing to take. No install, no build and no suite run; the checkout was
+otherwise read only. Shift 1B has now been deferred a hundred times — six firings taking a substitute
+cloud row and ninety-four skipping — and the last shift to run a suite was 7A on 2026-09-16.
+
+There is no entry for 2026-12-19. The headings in this file run 2026-09-17 through 2026-12-18 with
+no date missing, ninety-three in a row, and today is the first break. No commit is dated 2026-12-19,
+`TEST-STATE.md` arrived reading "Last updated: 2026-12-18", and the tip on arrival was `4637def` of
+2026-12-18 02:16:22 with the history 129 commits from the root against 128 yesterday. All
+ninety-three firings committed, so one that ran to its close would have left a commit; either
+2026-12-19 did not fire or it died before writing anything, and this container cannot say which,
+`get_trigger` returning only the last run and trigger-fired sessions not appearing in the default
+`list_sessions` page. The routine itself is enabled and unedited.
+
+The substantive result is that the firing minute moved and is not a property of the routine. This
+firing was dispatched at 02:01:47.439578 UTC against the 02:07 minute that eleven pack dates from
+2026-11-08 onward all fell inside, and the next firing is scheduled for 2026-12-21 02:07:24.906360,
+so the minute moves by minutes between firings; the trigger's `updated_at` equals its `created_at` of
+2026-09-10T17:27:00.432349Z, so nothing was edited. What this retires is the surviving half of the
+withdrawn 02:07:43 to 02:07:50 band — that a pack date falls inside the 02:07 minute against an 02:07
+firing — and the reading of the six build-to-build deviations of +2, 0, +6, −6, −3 and about +13.9 to
++15.5 seconds as a container-build wobble bounded at about 21.5 seconds. They were at least partly
+scheduler jitter and that jitter has no bound at tens of seconds: the span from the thirteenth
+image's pack to the fourteenth's reads 258,833.471671198 seconds from 2026-12-18's reading and
+258,833.146349835 from 2026-12-17's, which is −366.528328802 or −366.853650165 against three days,
+the six-minute move and not a quantity to accumulate.
+
+In its place the pack date has an anchor that is not a container reading. The fourteenth image's pack
+was written 2.723632812 seconds after the trigger's `last_fired_at` and 2.757782936 seconds after
+`last_run.fired_at`, the pack at 1797732110.163210919 against a firing at 1797732107.439578, and both
+clone lines in `.git/logs/HEAD` read 1797732110, the pack's own truncated second, so this container
+is internally consistent in the way 2026-12-17's was and 2026-12-18's was not. One pair is not a
+series and the figure is not a measurement until a second firing reads both numbers. It does settle
+the direction of the account: on a gap-0 date whose signature has changed, the container was built at
+that firing rather than carried from an earlier night.
+
+The image moved. The pack read before any fetch is `pack-2ac8365c5a679bd95247db44dc554fc1d99e4659`
+at 20,795,284 bytes with its `.idx` at 20,588 and its `.rev` at 2,840, against the thirteenth image's
+`pack-7815e19dd2a046cf25e355f0cd862d70b8349817` at 20,775,886, so this is the fourteenth image, at
+the commit `4637def`. The pack is 19,398 bytes larger over two added commits, which orders nothing.
+Interval thirteen closed at two days or three and the container cannot say which, there having been
+no reading on 2026-12-19, so it is not entered in the series; the twelve closed intervals still read
+5, 5, 1, 5, 8, 2, 1, 3, 1, 3, 3 and 2 days, and nothing today revives predicting when the image moves.
+
+The arrival was the gap-0 shape, fourteenth in forty-two readings from 2026-11-08: `main` attached, a
+clean `git status --short`, `HEAD` and `origin/main` both `4637def`, zero loose objects before and
+after the fetch, two lines in `.git/logs/HEAD`, and a gap of 0 from
+`git rev-list --count main..origin/main`. A moved image arriving with a gap of 0 is the two
+indicators agreeing, a gap of 0 meaning the image sits at the remote tip, which is where an image is
+immediately after a build — forty-two readings, no disagreement. As a gap-0 date it adds nothing to
+the provisioning series, which stays at 86,400, 86,435, 86,407, 86,394, 86,405 and 86,402 seconds.
+The unshallow pack came back as `pack-1c9f33587a6a5df8a958953e417412e3bcbb04af` at 868,354 bytes over
+129 commits, a new name and 3,809 bytes more than 2026-12-18's over a history one commit longer,
+which is not read as a series after 2026-12-18 withdrew the account the earlier deltas rested on.
+
+`git diff --stat da85a6b HEAD -- src tests` is empty, run after `git fetch --unshallow origin main`,
+with `da85a6b` 95 commits back and `3e416c5` 114. The 2026-10-12 check was repeated for the
+sixty-ninth date: zero open issues, zero open pull requests and `main` as the only branch. The timing
+gap held for the ninety-eighth shift running: `structure` 0.3 seconds against 10.1, `compilestore`
+0.4 against 17.0, and `bookrender` 4.0 against 420.3.
+
+The fifteenth notification was sent today, four days before the 2026-12-22 date the weekly condition
+the 2026-09-23 entry set would have put it on, because a scheduled date produced no entry for the
+first time in ninety-three and that is a fact about the routine rather than its usual output. It
+carried the missing date, the moved firing minute and the standing routine question. Traced in
+`FINDINGS/2026-12-20-firing-minute-moved-and-a-date-missing.md`, which `FINDINGS/` now holds as its
+forty-seventh file.
