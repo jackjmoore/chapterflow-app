@@ -6285,3 +6285,70 @@ first time in ninety-three and that is a fact about the routine rather than its 
 carried the missing date, the moved firing minute and the standing routine question. Traced in
 `FINDINGS/2026-12-20-firing-minute-moved-and-a-date-missing.md`, which `FINDINGS/` now holds as its
 forty-seventh file.
+
+## 2026-12-21 — cloud shift, skipped
+
+No row was taken, the ninety-fifth firing running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md` lists under "Which shifts can run where" as local, and `TEST-WORKBOOK.md` still
+marks all six cloud-capable rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through
+2026-09-16 — its table unchanged, confirmed by an empty
+`git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md` and by reading the table. So the cloud section's
+shift-selection rule leaves nothing to take. No install, no build and no suite run; the checkout was
+otherwise read only. Shift 1B has now been deferred a hundred and one times — six firings taking a
+substitute cloud row and ninety-five skipping — and the last shift to run a suite was 7A on
+2026-09-16.
+
+The daily series resumed. There is an entry for 2026-12-20 and this firing is 2026-12-21, so
+2026-12-19 stays the only missing date in `TEST-LOG.md` since 2026-09-17, and nothing today says
+whether it fired and died or never fired; that question remains on Jack's list where 2026-12-20 put
+it.
+
+The substantive result is a second reading of the firing second, this time against the instant the
+scheduler itself planned. `last_fired_at` is 2026-12-21T02:07:41.532666Z and `last_run.fired_at`
+02:07:41.493211Z, so the firing returned to the 02:07 minute after 2026-12-20's 02:01:47.439578, and
+the minute moves in both directions. Yesterday's container read `next_run_at` as
+2026-12-21T02:07:24.906360Z and today's reads 2026-12-22T02:07:24.906360Z, the same second and
+sub-second with only the date advancing, so this firing landed 16.626306 seconds after its planned
+instant by `last_fired_at` and 16.586851 by `last_run.fired_at`; taking that same sub-second for
+2026-12-20, which no container read, puts that firing 337.466782 seconds early, a reconstructed
+figure and recorded as one. The stored `cron_expression` is `0 2 * * *`, naming 02:00, and neither
+firing fell in that minute, the scheduler's planned instant sitting 7 minutes 24.906360 seconds after
+it; three quantities are in hand and no two agree, so nothing is fitted across them and no band is
+drawn. The firing-to-firing span is 86,754.093088 seconds, +354.093088 against a whole day, which is
+the minute moving back and not a quantity to accumulate. `updated_at` still equals `created_at` of
+2026-09-10T17:27:00.432349Z.
+
+The fourteenth image held for a second firing: `pack-2ac8365c5a679bd95247db44dc554fc1d99e4659` at
+20,795,284 bytes with its `.idx` at 20,588 and `.rev` at 2,840, matching 2026-12-20 exactly, at the
+commit `4637def`, so interval fourteen is open at one day. Because the pack is the same file, a third
+pair of mtime readings exists and the sign reversed again: 1797732110.455287118 today against
+1797732110.163210919 yesterday, +0.292076199 seconds, where the twelfth image's pair read
++1.363094796 and the thirteenth's −0.325321363. No order is read into the three magnitudes; what they
+establish is that an unchanged pack's mtime is not stable to the sub-second across containers, which
+is why the date is not part of the signature.
+
+The arrival was the image-behind shape, twenty-ninth in forty-three readings from 2026-11-08, leaving
+the gap-0 tally at fourteen in forty-three: `HEAD` detached at `eaae1ab` with `main` stale at
+`4637def`, a clean `git status --short`, a gap of 1 from `git rev-list --count main..origin/main`
+after the fetch, and three lines in `.git/logs/HEAD`, the first two at 1797732110 and the third —
+this firing's provisioning write — at 1797818864, which is 2.467334 seconds or more after the firing,
+the reflog second being truncated. That is firing to provisioning write, a different kind from
+2026-12-20's 2.723632812 seconds from firing to pack write, and the two are not merged. The six loose
+objects are `4n + 2k` for a gap of 1 with one commit adding a findings file, the twenty-eighth count
+that rule has fitted, and with `k` equal to `n` this gap separates it from six-per-commit no better
+than the ninety-four before it. The unshallow pack came back as
+`pack-6ee44c5f3e260aa292712618826e45f3a1a8711b` at 873,110 bytes over 130 commits, 4,756 bytes more
+than 2026-12-20's over a history one commit longer, still not read as a series.
+
+`git diff --stat da85a6b HEAD -- src tests` is empty, run after `git fetch --unshallow origin main`,
+with `da85a6b` 96 commits back and `3e416c5` 115. The 2026-10-12 check was repeated for the
+seventieth date: zero open issues, zero open pull requests and `main` as the only branch. The image
+carries Node v22.23.5 and `xvfb-run` at `/usr/bin/xvfb-run`, with `node_modules/`, `out/` and
+`test-results/` absent. The timing gap held for the ninety-ninth shift running: `structure`
+0.3 seconds against 10.1, `compilestore` 0.4 against 17.0, and `bookrender` 4.0 against 420.3.
+
+No notification was sent. The sixteenth falls due on 2026-12-27, seven days after the fifteenth went
+early on 2026-12-20 for the missing date, and the conditions for sending early were not met: nothing
+changed in the repository from outside the routine and no date was missed. Traced in
+`FINDINGS/2026-12-21-firing-second-against-its-schedule.md`, which `FINDINGS/` now holds as its
+forty-eighth file.
