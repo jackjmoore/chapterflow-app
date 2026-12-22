@@ -6352,3 +6352,76 @@ early on 2026-12-20 for the missing date, and the conditions for sending early w
 changed in the repository from outside the routine and no date was missed. Traced in
 `FINDINGS/2026-12-21-firing-second-against-its-schedule.md`, which `FINDINGS/` now holds as its
 forty-eighth file.
+
+## 2026-12-22 — cloud shift, skipped
+
+No row was taken, the ninety-sixth firing running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md` lists under "Which shifts can run where" as local, and `TEST-WORKBOOK.md` still
+marks all six cloud-capable rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through
+2026-09-16 — its table unchanged, confirmed by an empty
+`git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md` and by reading the table. So the cloud section's
+shift-selection rule leaves nothing to take. No install, no build and no suite run; the checkout was
+otherwise read only. Shift 1B has now been deferred a hundred and two times — six firings taking a
+substitute cloud row and ninety-six skipping — and the last shift to run a suite was 7A on
+2026-09-16.
+
+The daily series is unbroken since 2026-12-20. There is an entry for 2026-12-21 and this firing is
+2026-12-22, so 2026-12-19 stays the only missing date in `TEST-LOG.md` since 2026-09-17, and nothing
+today says whether it fired and died or never fired; that question remains on Jack's list.
+
+The substantive result is a fact of a kind this series has not carried before: the image's Node
+version moved. `node --version` returns `v22.24.0` on the fifteenth image, where the third through
+fourteenth all returned `v22.23.5`. It is a property of the image and not of the repository, nothing
+under `src/`, `tests/` or `package.json` having changed, and its worth is bounded — no suite has run
+on a cloud runner since 2026-09-16, so the 1,197-of-1,201 figure was taken under the older runtime
+and no number in hand was produced under either. The next cloud shift to run a suite runs it on a
+Node the baseline did not use, which is one candidate cause among others should its results differ.
+It is not evidence that anything is broken and it does not earn a test.
+
+The fifteenth image arrived, closing interval fourteen at two days.
+`pack-b3489c060729ed2fc00ed18d11e251907c1a7081` at 20,812,145 bytes with its `.idx` at 20,700 and
+`.rev` at 2,856, at the commit `63bfe91`, against the fourteenth image's
+`pack-2ac8365c5a679bd95247db44dc554fc1d99e4659` at 20,795,284 at `4637def`, first seen 2026-12-20 and
+held 2026-12-21. The thirteen closed readings are 5, 5, 1, 5, 8, 2, 1, 3, 1, 3, 3, 2 and 2, with
+interval thirteen still not among them for want of a container on 2026-12-19 and interval fifteen
+open at zero; this third reading of 2 is credited with nothing for recurring. The pack grew 16,861
+bytes over two commits, about 8,430.5 a commit and the fourteenth such reading, a set that neither
+rises nor holds nor keeps a sign.
+
+The firing second was read from the trigger: `last_fired_at` 2026-12-22T02:07:49.473352Z and
+`last_run.fired_at` 02:07:49.434191Z, the two differing by 0.039161 seconds where yesterday they
+differed by 0.039455. `next_run_at` reads 02:07:24.906360 for a third consecutive date with only the
+date advancing, to 2026-12-23, so the instant it named for today puts this firing 24.566992 seconds
+after it by `last_fired_at`; the three figures against that instant are now about −337.466782
+reconstructed for 2026-12-20, +16.626306 for 2026-12-21 and +24.566992 for today, and two late
+readings in a row are not a direction, so nothing is fitted and no band is drawn. The stored
+`cron_expression` is still `0 2 * * *`, naming a minute no firing has fallen in, and `updated_at`
+still equals `created_at` of 2026-09-10T17:27:00.432349Z. The firing-to-firing span is 86,407.940686
+seconds, +7.940686 against a whole day, which is the minute wandering and is not accumulated.
+
+The arrival was the gap-0 shape, fifteenth in forty-four readings from 2026-11-08: `main` attached at
+`63bfe91`, a clean `git status --short`, a gap of 0 from `git rev-list --count main..origin/main`
+after the fetch, zero loose objects and two lines in `.git/logs/HEAD` at 1797905272 and 1797905273.
+A gap of 0 arriving with a moved image is the two indicators agreeing for the forty-fourth time, the
+image having been built at the 2026-12-21 close. Because the image moved, the pack is this
+container's own and the pair exists: the pack mtime of 1797905272.826562882 is 3.353210882 seconds
+after the firing, the second reading of that kind after 2026-12-20's 2.723632812, and it is not
+merged with 2026-12-21's firing-to-provisioning figure. Both reflog seconds were transcribed from the
+file; the clone line's 1797905272 equals the pack's truncated second today, which is one match and
+not corroboration. The unshallow pack came back as
+`pack-c72ea9ce62c9efab7ab657098dad41a8cf01d62c` at 872,593 bytes over 131 commits, a new name and 517
+bytes fewer than 2026-12-21's over a history one commit longer, still not read as a series.
+
+`git diff --stat da85a6b HEAD -- src tests` is empty, run after `git fetch --unshallow origin main`,
+with `da85a6b` 97 commits back and `3e416c5` 116. The 2026-10-12 check was repeated for the
+seventy-first date: zero open issues, zero open pull requests and `main` as the only branch.
+`xvfb-run` is at `/usr/bin/xvfb-run`, with `node_modules/`, `out/` and `test-results/` absent. The
+timing gap held for the hundredth shift running: `structure` 0.3 seconds against 10.1, `compilestore`
+0.4 against 17.0, and `bookrender` 4.0 against 420.3.
+
+No notification was sent. The sixteenth falls due on 2026-12-27 and the conditions for sending early
+were not met: nothing changed in the repository from outside the routine and no date was missed. The
+Node version change is a property of the container image rather than of the repository and does not
+meet that condition either. Traced in
+`FINDINGS/2026-12-22-fifteenth-image-and-a-node-version-change.md`, which `FINDINGS/` now holds as
+its forty-ninth file.
