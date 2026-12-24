@@ -6512,3 +6512,95 @@ reading of the container's own furniture failing to reproduce is the routine's o
 not meet that condition. Traced in
 `FINDINGS/2026-12-23-fifteenth-image-held-reflog-disagrees-again.md`, which `FINDINGS/` now holds as
 its fiftieth file.
+
+## 2026-12-24 — cloud shift, skipped
+
+No row was taken, the ninety-eighth firing running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md` lists under "Which shifts can run where" as local, and `TEST-WORKBOOK.md` still
+marks all six cloud-capable rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through
+2026-09-16 — its table unchanged, confirmed by an empty
+`git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md` and by reading the table. The cloud section's
+shift-selection rule therefore leaves nothing to take. No install, no build and no suite run; the
+checkout was otherwise read only. Shift 1B has now been deferred a hundred and four times — six
+firings taking a substitute cloud row and ninety-eight skipping — and the last shift to run a suite
+was 7A on 2026-09-16.
+
+The daily series is unbroken since 2026-12-20. There are entries for 2026-12-21, 2026-12-22 and
+2026-12-23 and this firing is 2026-12-24, so 2026-12-19 stays the only missing date in `TEST-LOG.md`
+since 2026-09-17; that question remains on Jack's list.
+
+The substantive result is the reverse of yesterday's: a reading that did not reproduce then
+reproduced today, to the nanosecond. The fifteenth image's signature is unchanged —
+`pack-b3489c060729ed2fc00ed18d11e251907c1a7081` at 20,812,145 bytes with its `.idx` at 20,700 and
+`.rev` at 2,856, at the commit `63bfe91` — so the commit and the pack content held for a second
+consecutive firing and interval fifteen is open at two days, the thirteen closed readings still 5, 5,
+1, 5, 8, 2, 1, 3, 1, 3, 3, 2 and 2. The pack's mtime reads 1797905272.500188302 today against the
+1797905272.500188302 recorded yesterday, a difference of exactly 0.000000000 seconds and the fifth
+same-image pair of the kind in `FINDINGS/2026-12-16-one-signature-two-pack-dates.md`, after
++1.363094796, −0.325321363, +0.292076199 and −0.326374580. It is also the first pair taken across an
+image's second hold rather than its first. The zero establishes that a pack mtime can reproduce
+across containers to the nanosecond, which none of the first four pairs showed and which the
+per-container-attribute account would not have predicted; it does not establish that it must, one
+reading of zero being one reading. Reading the five magnitudes as a series stays ruled out and a set
+holding a zero makes that plainer, while the two-and-two sign split declined yesterday is not revived
+by a fifth term with no sign.
+
+The two reflog lines the image carries both read 1797905272 today, which is yesterday's reading and
+2026-12-22's for line one only, that date having recorded line two as 1797905273. Three readings of
+the same two lines now exist, two agreeing and one not, and the container that disagrees is the odd
+one out on a second field as well, the pack sub-second, while the containers of 2026-12-23 and
+2026-12-24 agree with each other on both. That co-occurrence strengthens yesterday's suggestion that
+1797905273 was a digit carried across from the .826562882 that also failed to reproduce, but it does
+not settle it: one container disagreeing with two on two fields is an economical account of a mistake
+and not a demonstration of one, the container is gone, and an image whose files genuinely differed
+between builds at one commit would read the same way. The standing ruling is unchanged. One match
+recorded yesterday did not reproduce: the firing's own reflog line reads 1798078074 against
+provisioning's first write at 1798078073.964296679, one greater than its truncation rather than equal
+to it, the two straddling a second boundary, so yesterday's equality was one match and not a rule.
+
+The firing second was read from the trigger: `last_fired_at` 2026-12-24T02:07:51.018436Z and
+`last_run.fired_at` 02:07:50.978218Z, the two differing by 0.040218 seconds against 0.039161,
+0.039455 and 0.048155 on the three dates before, four readings spanning 0.009 seconds and no
+constant. `next_run_at` reads 02:07:24.906360 for a fifth consecutive date with only the date
+advancing, to 2026-12-25, so the instant it named for today puts this firing 26.112076 seconds after
+it; the five figures against that instant are about −337.466782 reconstructed for 2026-12-20,
++16.626306 for 2026-12-21, +24.566992 for 2026-12-22, +21.863547 for 2026-12-23 and +26.112076 for
+today. Four consecutive late readings run 16.6, 24.6, 21.9 and 26.1, the third smaller than the
+second and the fourth larger than the third, so there is no direction and nothing is fitted across
+them. The stored `cron_expression` is still `0 2 * * *`, naming a minute no firing has fallen in, and
+`updated_at` still equals `created_at` of 2026-09-10T17:27:00.432349Z. The firing-to-firing span is
+86,404.248529 seconds, 4.248529 long of a whole day where the previous three ran 354.093088 long,
+7.940686 long and 2.703445 short, so the sign has changed twice; it is the minute wandering and is
+not accumulated.
+
+The arrival was the image-behind shape, the thirty-first reading against fifteen gap-0 and forty-six
+in all from 2026-11-08: `HEAD` detached at the tip `8d1091e`, `refs/heads/main` and
+`refs/remotes/origin/main` both stale at `63bfe91`, a clean `git status --short`, and three lines in
+`.git/logs/HEAD` of which only the third is the firing's. `git rev-list --count main..origin/main`
+after the fetch gave 2, and the two commits `0dab4cc` and `8d1091e` each add a findings file and
+modify `TEST-LOG.md` and `TEST-STATE.md`, so `n = 2` and `k = 2` and `4n + 2k` gives 12 against the
+12 loose objects found, the thirty-first count the share rule fits. Six-per-commit gives 12 as well,
+this being the `k = n` case, so the two rules agree for the twenty-seventh time and today separates
+them no better than the twenty-six before. Provisioning wrote its twelve objects in four groups,
+three at 1798078073.964296679, five at .968296679, one at .980296680 and three at .992296680, the
+first being 2.945860679 seconds after the firing and a third reading of the provisioning kind after
+2026-12-21's 2.467334 or more and 2026-12-23's 2.455199059, still not merged with the pack-write
+kind's 2.723632812 and 3.353210882. The rescue sequence `git fetch origin main`, `git checkout main`,
+`git merge --ff-only origin/main` ran in order and fast-forwarded `main` two commits.
+
+`git diff --stat da85a6b HEAD -- src tests` is empty, run after `git fetch --unshallow origin main`,
+with 133 commits from the root, `da85a6b` 99 back and `3e416c5` 118. The unshallow pack came back as
+`pack-1fa3ea9972253ddb7418b8c066b19028d7806ffc` at 874,106 bytes over 133 commits, 3,367 bytes
+smaller than 2026-12-23's over one commit more, a tenth delta that leaves the set no more a series
+than before. The 2026-10-12 check was repeated for the seventy-third date: zero issues, zero pull
+requests and `main` as the only branch. `node --version` returns `v22.24.0`, a third reading on this
+image; `xvfb-run` is at `/usr/bin/xvfb-run`, with `node_modules/`, `out/` and `test-results/` absent.
+The timing gap held for the hundred-and-second shift running: `structure` 0.3 seconds against 10.1,
+`compilestore` 0.4 against 17.0, and `bookrender` 4.0 against 420.3.
+
+No notification was sent. The sixteenth falls due on 2026-12-27 and the conditions for sending early
+were not met: nothing changed in the repository from outside the routine and no date was missed. A
+reading of the container's own furniture reproducing is the routine's own output and does not meet
+that condition any more than one failing to reproduce did. Traced in
+`FINDINGS/2026-12-24-fifteenth-image-second-hold-pack-second-reproduces.md`, which `FINDINGS/` now
+holds as its fifty-first file.
