@@ -6693,3 +6693,91 @@ new image, a closed interval and a moved `xvfb-run` are the routine's own furnit
 that condition any more than 2026-12-22's Node version change did. Traced in
 `FINDINGS/2026-12-25-sixteenth-image-interval-three-and-xvfb-path.md`, which `FINDINGS/` now holds
 as its fifty-second file.
+
+## 2026-12-26 — cloud shift, skipped
+
+No row was taken, the hundredth firing running to skip. `TEST-STATE.md` named shift 1B, which
+`TEST-SHIFT.md` lists under "Which shifts can run where" as local, and `TEST-WORKBOOK.md` still
+marks all six cloud-capable rows done — 2A, 2B, 3A, 4A, 6B and 7A's review half, 2026-09-11 through
+2026-09-16 — its table unchanged, confirmed by an empty
+`git diff --stat da85a6b HEAD -- TEST-WORKBOOK.md` and by reading the table. The cloud section's
+shift-selection rule therefore leaves nothing to take. No install, no build and no suite run; the
+checkout was otherwise read only. Shift 1B has now been deferred a hundred and six times — six
+firings taking a substitute cloud row and a hundred skipping — and the last shift to run a suite was
+7A on 2026-09-16.
+
+The daily series is unbroken since 2026-12-20. There are entries for 2026-12-21 through 2026-12-25
+and this firing is 2026-12-26, so 2026-12-19 stays the only missing date in `TEST-LOG.md` since
+2026-09-17; that question remains on Jack's list.
+
+The image moved again, after one day. The signature is
+`pack-9fbc6d25ed2c27c469b99b8329543217c71119c1` at 20,839,143 bytes, with its `.idx` at 20,868 and
+`.rev` at 2,880, at the commit `9dd8370`, against the sixteenth image's
+`pack-90e851c4e09007d0137ea78124f5e1d212176fb6` at 20,834,353 bytes at `8710759`. A new name means
+the commit moved, so a seventeenth image is here and interval sixteen closes at one day, the
+sixteenth having been first seen on 2026-12-25 and not held at all. The fifteen closed readings are
+now 5, 5, 1, 5, 8, 2, 1, 3, 1, 3, 3, 2, 2, 3 and 1, and a fourth reading of 1 is credited with
+nothing, nor is the three-then-one pairing: no length is credited for recurring and no sequence is
+read across two intervals. Interval seventeen opens today at zero days. The pack grew 4,790 bytes
+over the one commit `9dd8370`, a sixteenth per-commit reading that is no more a cost than the
+fifteen before it.
+
+The substantive result is a pack-write gap above the three before it. The pack's mtime reads
+1798250880.897120392, which is 4.852020392 seconds after the firing's `last_fired_at` of
+02:07:56.045100 — a fourth reading of the pack-write kind after 2.723632812 on 2026-12-20,
+3.353210882 on 2026-12-22 and 3.294882926 on 2026-12-25, all four on dates a new image arrived. It
+sits about 1.5 seconds above the highest of the three, widening the kind's spread to 2.129 seconds
+across four readings; it is not read as a trend and the build-to-provisioning kind keeps its own
+three readings separate. The two lines in `.git/logs/HEAD` read 1798250880 and 1798250881,
+transcribed line by line: the first equals the truncated pack second, which is one match and not
+corroboration, and the second stands one above it, the same shape as 2026-12-24's firing line. No
+same-image pack pair was available, the image having moved, so the five differences of
++1.363094796, −0.325321363, +0.292076199, −0.326374580 and 0.000000000 gain no sixth term.
+
+The arrival was the gap-0 shape, the seventeenth reading of it against thirty-one image-behind and
+forty-eight in all from 2026-11-08: `HEAD` attached at `main`, `refs/heads/main` and
+`refs/remotes/origin/main` both at the tip `9dd8370`, a clean `git status --short`, zero loose
+objects and two lines in `.git/logs/HEAD`. `git rev-list --count main..origin/main` after the fetch
+gave 0, so both the share rule `4n + 2k` and six-per-commit can only give zero and the twenty-ninth
+agreement between them separates them no better than the twenty-eight before. A gap of 0 arriving
+with a moved image is agreement and not disagreement, so the two indicators have agreed on all
+forty-eight readings. The rescue sequence `git fetch origin main`, `git checkout main`,
+`git merge --ff-only origin/main` ran in order and was a no-op, the merge reporting
+`Already up to date.`
+
+The firing second was read from the trigger: `last_fired_at` 2026-12-26T02:07:56.045100Z and
+`last_run.fired_at` 02:07:56.002275Z, the two differing by 0.042825 seconds against 0.039161,
+0.039455, 0.048155, 0.040218 and 0.039566 before, six readings spanning 0.008994 seconds and no
+constant. `next_run_at` reads 02:07:24.906360 for a seventh consecutive date with only the date
+advancing, to 2026-12-27, so the instant it named for today puts this firing 31.138740 seconds after
+it; the seven figures against that instant are about −337.466782 reconstructed for 2026-12-20,
++16.626306, +24.566992, +21.863547, +26.112076, +24.140611 and +31.138740. The six late readings run
+16.6, 24.6, 21.9, 26.1, 24.1 and 31.1 — up, down, up, down, up — so there is still no direction,
+and today's figure standing 5.0 seconds above the previous high is the sixth reading of a quantity
+with no established spread and not a band being widened. The stored `cron_expression` is still
+`0 2 * * *`, naming a minute no firing has fallen in, and `updated_at` still equals `created_at` of
+2026-09-10T17:27:00.432349Z. The firing-to-firing span is 86,406.998129 seconds, 6.998129 long where
+the previous five ran 354.093088 long, 7.940686 long, 2.703445 short, 4.248529 long and 1.971465
+short, the sign having changed four times; it is the minute wandering and is not accumulated.
+
+`which xvfb-run` returns `/usr/local/bin/xvfb-run`, a second reading on that path after 2026-12-25's
+first. Two readings establish that the path held across one image change and not that it is fixed,
+the old `/usr/bin/xvfb-run` having looked fixed across twelve images. `node --version` returns
+`v22.24.0`, a fifth reading and the first on this image, with `node_modules/`, `out/` and
+`test-results/` absent.
+
+`git diff --stat da85a6b HEAD -- src tests` is empty, run after `git fetch --unshallow origin main`,
+with 135 commits from the root, `da85a6b` 101 back and `3e416c5` 120. The unshallow pack came back
+as `pack-36f2f522ce912af8286d8aace2c5e8c3478236c0` at 890,462 bytes over 135 commits, 7,364 bytes
+larger than 2026-12-25's over one commit more, a twelfth delta that leaves the set no more a series
+than before. The 2026-10-12 check was repeated for the seventy-fifth date: zero issues, zero pull
+requests and `main` as the only branch. The timing gap held for the hundred-and-fourth shift
+running: `structure` 0.3 seconds against 10.1, `compilestore` 0.4 against 17.0, and `bookrender` 4.0
+against 420.3.
+
+No notification was sent. The sixteenth falls due on 2026-12-27 and the conditions for sending early
+were not met: nothing changed in the repository from outside the routine and no date was missed. A
+new image, a closed interval and a longer pack-write gap are the routine's own furniture and do not
+meet that condition any more than 2026-12-25's new image did. Traced in
+`FINDINGS/2026-12-26-seventeenth-image-interval-one-and-a-longer-pack-gap.md`, which `FINDINGS/` now
+holds as its fifty-third file.
